@@ -1,0 +1,43 @@
+====================================================================
+INSTRUCCIONES DE EJECUCIÓN — Manual para (No) Asaltar Fortalezas
+====================================================================
+
+OPCIÓN 1: Ejecutar desde el proyecto fuente (con Ren'Py)
+--------------------------------------------------------------------
+1. Descargar e instalar Ren'Py SDK desde: https://www.renpy.org/latest.html
+2. Abrir el Ren'Py Launcher.
+3. Ir a "Preferencias" -> "Directorio de proyectos" y seleccionar la
+   carpeta que contiene este proyecto (la carpeta padre de "novela").
+4. Seleccionar "novela" en la lista de proyectos.
+5. Hacer clic en "Ejecutar proyecto" (Launch Project).
+
+
+OPCIÓN 2: Generar y ejecutar el .exe (para jugar sin Ren'Py)
+--------------------------------------------------------------------
+Cómo generar el .exe:
+1. Abrir el proyecto "novela" en el Ren'Py Launcher.
+2. En el menú derecho, hacer clic en "Generar distribuciones"
+   (Build Distributions).
+3. Marcar la casilla "Windows" (o "PC: Windows y Linux").
+4. Hacer clic en "Generar" (Build).
+5. Ren'Py creará una carpeta "<nombre>-dists" al lado de la carpeta
+   del proyecto con un archivo .zip adentro.
+
+Cómo ejecutar el .exe generado:
+1. Descomprimir el archivo .zip en cualquier carpeta.
+2. Abrir la carpeta descomprimida.
+3. Hacer doble clic en "novela.exe" (o el nombre definido en
+   game/options.rpy -> build.name).
+   IMPORTANTE: No mover el .exe fuera de esa carpeta sin sus
+   subcarpetas ("game", "lib", "renpy"), ya que las necesita para
+   funcionar.
+
+
+CONTROLES BÁSICOS EN EL JUEGO
+--------------------------------------------------------------------
+- Clic izquierdo / Espacio / Enter : Avanzar diálogo
+- Rueda del ratón arriba           : Ver historial de diálogos
+- Clic derecho / Esc               : Abrir menú (Guardar, Cargar,
+                                     Ajustes, Salir)
+- Tecla F                          : Pantalla completa
+====================================================================

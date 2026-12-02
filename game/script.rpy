@@ -20,7 +20,7 @@ image bg e01:
     xsize 1920 ysize 1080 fit "cover"
 
 image bg e02:
-    "images/bg/bg e02.jpg"
+    "images/bg/bg e02.png"
     xsize 1920 ysize 1080 fit "cover"
 
 image bg boveda:
@@ -50,7 +50,7 @@ image bg taberna_oscuro:
     blur 8
 
 image cg taberna_pelea:
-    "images/assets/characters/Oliva/oliva_figting.jpg"
+    "images/assets/characters/Oliva/oliva_figting.png"
     xsize 1920 ysize 1080 fit "contain"
 
 image bg castillo_ext:
@@ -100,6 +100,22 @@ image flynn_huida:
 image flynn_pobre:
     "images/bg/flynn_pobre.jpg"
     xsize 1920 ysize 1080 fit "cover"
+
+image flynn_plan:
+    "images/bg/flynn planeando.png"
+    xsize 1920 ysize 1080 fit "cover"
+
+image flynn_tocando:
+    "images/bg/flynn tocando la puerta.png"
+    xsize 1920 ysize 1080 fit "cover"
+
+image flynn_golpeado:
+    "images/bg/flynn golpeado.png"
+    xsize 1920 ysize 1080 fit "cover"
+
+image grupo_planeando:
+    "images/bg/grupo planeando.png"
+    xsize 1920 ysize 1080 fit "cover"
 # --------------- Posiciones (espacio para 3 personajes) ---------------
 
 transform pos_izq:
@@ -119,12 +135,20 @@ transform flynn_intro:
     yalign 0.65
     zoom 1.4
 
-# Personajes disponibles
-image flynn_young       = "images/assets/characters/Flynn/flynn_young.jpg"
+transform habla:
+    ease 0.15 zoom 1.04 matrixcolor BrightnessMatrix(0.0)
 
-image flynn_mad:
-    "images/assets/characters/Flynn/flynn_mad.png"
-    zoom 1.35
+transform callado:
+    ease 0.15 zoom 0.92 matrixcolor BrightnessMatrix(-0.35)
+
+# Personajes disponibles
+image flynn_completo:
+    "images/assets/characters/Flynn/flynn.png"
+    zoom 0.48
+
+image flynn:
+    "images/assets/characters/Flynn/flynn medio cuerpo.png"
+    zoom 0.58
 
 image oliver_normal:
     "images/assets/characters/Oliva/serious_oliva.png"
@@ -260,6 +284,18 @@ label start:
     narrador "Aunque no se dejen engañar por su apariencia porque Flynn puede llegar a ser más torpe de lo que parece."
 
     # -------------------------------------------------------------------------
+    # E01.5 — Paso del tiempo: de niño a adulto
+    # -------------------------------------------------------------------------
+
+    scene bg callejon with dissolve
+
+    narrador "Con los años, aquel huérfano callejero creció… aunque su talento para meterse en líos siguió exactamente igual."
+
+    show flynn_completo at pos_centro with dissolve
+
+    narrador "Ahora, ya adulto y con más ambición que sentido común, Flynn está listo para el golpe que cambiará su vida."
+
+    # -------------------------------------------------------------------------
     # E02.1 — Introducción a la idea de Flynn
     # -------------------------------------------------------------------------
 
@@ -300,7 +336,7 @@ label start:
 label rama_solitario:
 
     # E10.1 — Intro rama solitaria
-    scene bg camino with fade
+    scene flynn_plan with fade
 
     narrador "Flynn ha tomado la decisión de emprender su aventura en solitario, por lo que procede a pensar en el siguiente paso en su plan."
     narrador "Un ataque frontal es bastante arriesgado y acarrea un gran peligro al tener que enfrentarse a todas las fuerzas del conde."
@@ -325,10 +361,13 @@ label solo_frontal:
     narrador "Flynn ha tomado la muy poco sabia decisión de hacer una incursión frontal contra las fuerzas del conde, llegando a la entrada del castillo tocando la puerta y golpeando al primer guardia que lo recibió."
 
     guardia1 "¡Ay! ¿Qué es eso?! ¿Quién me acaba de pegar?!"
+
+    scene flynn_tocando with fade
     guardia2 "¡Alto ahí! ¿En serio tocaste la puerta principal para asaltar el castillo?!"
     flynn "Eh... ¿hola? Venía por el tesoro del conde."
     guardia1 "Atrapen al genio del siglo."
 
+    scene flynn_golpeado with fade
     narrador "Siendo este el escenario, no es sorpresa que el resultado fue que Flynn fue herido de gravedad y aprehendido por los guardias."
 
     # E11-2 — Game Over: Encarcelado
@@ -374,7 +413,7 @@ label rama_equipo:
 
     # E20 — Intro taberna
     scene bg taberna with fade
-    # show flynn_normal at left
+    show flynn zorder 2 at pos_centro, habla with dissolve
 
     narrador "Nuestro protagonista ha decidido emprender la búsqueda de un equipo para su incursión, y no hay lugar más ideal para reunir uno que la taberna del centro de la ciudad, lugar donde se reúnen todos los aventureros."
 
@@ -390,48 +429,80 @@ label rama_equipo:
 
     # E21-2 — Flynn convence a Oliver
     scene bg taberna with fade
-    # show flynn_normal at pos_centro
-    show oliver_normal at pos_der with dissolve
+    show flynn zorder 2 at pos_centro, habla
+    show oliver_normal zorder 1 at pos_der, callado with dissolve
 
     flynn "Oye, grandulón. Suelta al pobre hombre antes de que le arruines la garganta… Tengo una oferta que paga mucho más que cincuenta monedas."
     narrador "Oliver deja caer al contratista, quien sale huyendo de la taberna sin mirar atrás, y clava su mirada seria en Flynn."
+
+    show flynn zorder 1 at pos_centro, callado
+    show oliver_normal zorder 2 at pos_der, habla
     oliver "Habla rápido, muchacho. Mi rutina de entrenamiento es sagrada."
+
+    show flynn zorder 2 at pos_centro, habla
+    show oliver_normal zorder 1 at pos_der, callado
     flynn "Me llamo Flynn y estoy armando la iniciativa Reivindicadores para el atraco del siglo: vaciar la bóveda del conde Marcus."
     flynn "Hay tanto oro ahí dentro que podrás comprar suplementos y aceites de posado por el resto de tu vida."
 
     hide oliver_normal
-    show oliver_thinking at pos_der with dissolve
+    show oliver_thinking zorder 2 at pos_der, habla with dissolve
+    show flynn zorder 1 at pos_centro, callado
 
     oliver "Mmm… la bóveda del conde Marcus. ¿Y cuál es el plan exactamente?"
+
+    show flynn zorder 2 at pos_centro, habla
+    show oliver_thinking zorder 1 at pos_der, callado
     flynn "Todo está calculado: tú pones la fuerza imparable, yo pongo la estrategia y el sigilo. Entrar y salir será pan comido. ¿Qué dices?"
 
     hide oliver_thinking
-    show oliver_normal at pos_der with dissolve
+    show oliver_normal zorder 2 at pos_der, habla with dissolve
+    show flynn zorder 1 at pos_centro, callado
 
     oliver "Si el botín es tan grande como prometes, cuenta con mis músculos… y con mi pose absoluta."
 
     # E22-1 — Wanda se acerca apenada tras escuchar la oferta
-    show wanda_shy at pos_izq with dissolve
+    show wanda_shy zorder 2 at pos_izq, habla with dissolve
+    show oliver_normal zorder 1 at pos_der, callado
 
     narrador "Antes de que puedan cerrar el trato con un brindis, alguien carraspea tímidamente detrás de ellos. Es una joven maga con la túnica algo chamuscada y varios frascos humeantes en el cinturón."
     wanda "Disculpen… de verdad siento interrumpir, pero no pude evitar escuchar que necesitan un equipo y que la paga sería grande."
+
+    show flynn zorder 2 at pos_centro, habla
+    show wanda_shy zorder 1 at pos_izq, callado
     flynn "¿Y tú eres…?"
+
+    show wanda_shy zorder 2 at pos_izq, habla
+    show flynn zorder 1 at pos_centro, callado
     wanda "Me llamo Wanda. Me da un poco de pena pedirlo, pero mis últimos experimentos de alquimia salieron… algo mal, y me expulsaron de mi antiguo grupo."
     wanda "Acumulé una deuda enorme por los daños y necesito un gran golpe para pagarla. Mis pociones son muy útiles en un atraco, lo prometo… casi siempre."
 
     hide oliver_normal
-    show oliver_thinking at pos_der with dissolve
+    show oliver_thinking zorder 2 at pos_der, habla with dissolve
+    show wanda_shy zorder 1 at pos_izq, callado
 
     oliver "¿«Casi siempre»?"
+
+    show flynn zorder 2 at pos_centro, habla
+    show oliver_thinking zorder 1 at pos_der, callado
     flynn "Bueno, una maga desesperada y un tanque invulnerable. ¡Bienvenida a los Reivindicadores, Wanda!"
 
     # E22-2 — Presentación del grupo completo
     hide wanda_shy
-    show wanda_normal at pos_izq with dissolve
+    show wanda_normal zorder 1 at pos_izq, callado with dissolve
+    hide oliver_thinking
+    show oliver_normal zorder 1 at pos_der, callado
 
     narrador "Al cabo de un rato de charlar, nuestro grupo de aventureros estaba completo."
+
+    show flynn zorder 2 at pos_centro, habla
     narrador "Flynn: el líder del equipo y un ágil pero torpe ladrón."
-    narrador "Oliver: la fuerza bruta, un fisicoculturista que ha adquirido la invulnerabilidad en su pose especial a través de la contracción de cada uno de sus músculos."
+
+    show flynn zorder 1 at pos_centro, callado
+    show oliver_normal zorder 2 at pos_der, habla
+    narrador "Oliver: la fuerza bruta, un fisicoculturista que ha adquirido la invulnerabilidad absoluta a través de la contracción de cada uno de sus músculos. El pequeño detalle: solo funciona mientras mantiene esa pose exacta, lo que le impide moverse ni un milímetro."
+
+    show oliver_normal zorder 1 at pos_der, callado
+    show wanda_normal zorder 2 at pos_izq, habla
     narrador "Wanda: la maga de las pociones impredecibles, que lo único más loco que su personalidad son los efectos de su alquimia."
 
     jump primer_asalto
@@ -444,10 +515,7 @@ label rama_equipo:
 label primer_asalto:
 
     # E23-1
-    scene bg castillo_ext with fade
-    show wanda_normal at pos_izq with dissolve
-    # show flynn_normal at pos_centro
-    show oliver_thinking at pos_der with dissolve
+    scene grupo_planeando with fade
 
     narrador "Después de unas semanas de ardua planeación nuestro grupo ha conseguido concretar su plan. Primero, para el plan A están decidiendo entre dos opciones:"
     narrador "La primera: Un ataque frontal usando la invulnerabilidad de Oliver para penetrar el castillo."
@@ -469,9 +537,8 @@ label d01_ariete:
     # E24
     scene bg castillo_ext with fade
     show wanda_shy at pos_izq with dissolve
-    show flynn_mad at pos_centro with dissolve
+    show flynn at pos_centro with dissolve
     show oliver_pose at pos_der with dissolve
-    # show flynn_golpeado at pos_centro
 
     narrador "Habiéndose decidido por la primera opción, usaron a Oliver en su pose legendaria para reventar la puerta del castillo. Lo que no pensaron es que para reventar la puerta del castillo tienen que tener la fuerza física suficiente para cargarlo y atravesar la puerta, fuerza la cual no tenían."
 
@@ -483,8 +550,7 @@ label d01_pocion:
     # E25
     scene bg castillo_ext with fade
     show wanda_shy at pos_izq with dissolve
-    show flynn_mad at pos_centro with dissolve
-    # show flynn_golpeado at pos_centro
+    show flynn at pos_centro with dissolve
 
     narrador "Nuestro grupo ha decidido confiar en las habilidades alquímicas de Wanda. Lo que no esperaban era que dicha poción de invisibilidad los dejara ciegos de forma momentánea. Todo el mundo es invisible para una persona ciega…"
 
@@ -499,22 +565,34 @@ label plan_b:
 
     # E26-1 — Regreso derrotado a la taberna
     scene bg taberna with fade
-    show wanda_shy at pos_izq with dissolve
-    show flynn_mad at pos_centro with dissolve
-    show oliver_normal at pos_der with dissolve
+    show wanda_shy zorder 1 at pos_izq, callado with dissolve
+    show flynn zorder 1 at pos_centro, callado with dissolve
+    show oliver_normal zorder 1 at pos_der, callado with dissolve
 
     narrador "Tras el desastroso fracaso del plan A, nuestro trío regresa derrotado a la taberna con el orgullo hecho pedazos."
+
+    show flynn zorder 2 at pos_centro, habla
     flynn "¡Mierda, ni siquiera nos acercamos a la bóveda! ¡El plan A fue un desastre total!"
+
+    show flynn zorder 1 at pos_centro, callado
+    show wanda_shy zorder 2 at pos_izq, habla
     wanda "Lo siento… de verdad pensaba que esto iba a ser más fácil. A este paso nunca voy a poder pagar mis deudas."
+
+    show wanda_shy zorder 1 at pos_izq, callado
+    show oliver_normal zorder 2 at pos_der, habla
     oliver "¿Rendirse tras un solo intento fallido? ¡Jamás! Ningún músculo crece sin resistencia. Si la puerta no cedió hoy, solo significa que necesitamos una herramienta más fuerte."
 
     hide wanda_shy
-    show wanda_normal at pos_izq with dissolve
+    show wanda_normal zorder 1 at pos_izq, callado with dissolve
     hide oliver_normal
-    show oliver_thinking at pos_der with dissolve
+    show oliver_thinking zorder 1 at pos_der, callado with dissolve
 
     narrador "Decididos a no darse por vencidos, se acercan a la barra. Si alguien en esta ciudad escucha rumores sobre reliquias raras y genios peligrosos, es el tabernero."
+
+    show flynn zorder 2 at pos_centro, habla
     flynn "Oye, amigo… una pregunta puramente hipotética. Si alguien quisiera atravesar una puerta enorme y supuestamente impenetrable —digamos, de una vieja ruina—, ¿qué usaría?"
+
+    show flynn zorder 1 at pos_centro, callado
     tabernero "¿Una «vieja ruina» en la colina del conde Marcus? Tranquilos, muchachos, no me importa a quién le roben mientras no me rompan más sillas."
     tabernero "Si de verdad buscan algo capaz de abrir lo impenetrable, solo he oído de dos opciones en todo el reino… y las dos suenan a suicidio."
     tabernero "La primera está en una ciudad hundida en el fondo del mar: unos hombres pez custodian un artefacto legendario capaz de cortar cualquier material de un solo tajo."
@@ -590,7 +668,7 @@ label ork_dinero:
 
     # E27-4
     scene bg taller_orco with fade
-    # show flynn_normal at pos_izq
+    show flynn at pos_izq with dissolve
     show ork_happy at pos_der with dissolve
 
     narrador "Después de una no muy larga deliberación, decidieron hablar con el orco en el idioma universal: el dinero. El orco consideró su oferta y decidió ayudarlos."
@@ -602,7 +680,7 @@ label ork_arma:
 
     # E27-5
     scene bg taller_orco with fade
-    # show flynn_normal at pos_izq
+    show flynn at pos_izq with dissolve
     show ork_happy at pos_der with dissolve
 
     narrador "Tal parece que los orcos maniáticos de las explosiones tienen también su lado vanidoso. Tras convencerlo de demostrar el poder de su obra maestra, el orco está más que contento de ayudar."
@@ -647,7 +725,7 @@ label rama_maritima:
     # E28-1
     scene bg mar with fade
     show wanda_normal at pos_izq with dissolve
-    # show flynn_normal at pos_centro
+    show flynn at pos_centro with dissolve
     show oliver_normal at pos_der with dissolve
 
     narrador "Después de deliberar han decidido ir en búsqueda del artefacto marino. Para esto tuvieron que conseguir (y por conseguir digo robar) equipos de buceo que les permitan adentrarse al fondo del océano."
@@ -730,7 +808,7 @@ label mar_recuperar_artefacto:
     # E28-6 — Consiguen el artefacto
     scene bg ciudad_pez with fade
     show wanda_normal at pos_izq with dissolve
-    # show flynn_normal at pos_centro
+    show flynn at pos_centro with dissolve
     show oliver_thinking at pos_der with dissolve
 
     narrador "Después de lidiar con los sorprendentemente inútiles guardianes, el grupo Rei consigue el artefacto. Resultó ser un sable láser capaz de cortar todo de un tajo. Se disponen a entrar en el castillo."
@@ -742,7 +820,7 @@ label mar_recuperar_artefacto:
 
     scene bg boveda_magica with fade
     show wanda_normal at pos_izq with dissolve
-    # show flynn_normal at pos_centro
+    show flynn at pos_centro with dissolve
     show oliver_normal at pos_der with dissolve
 
     call screen pantalla_final(
