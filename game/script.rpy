@@ -50,7 +50,7 @@ image bg taberna_oscuro:
     blur 8
 
 image cg taberna_pelea:
-    "images/assets/characters/Oliva/oliva_figting.png"
+    "images/assets/characters/Oliva/oliva_fighting.png"
     xsize 1920 ysize 1080 fit "contain"
 
 image bg castillo_ext:
