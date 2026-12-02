@@ -1,4 +1,4 @@
-﻿# =============================================================================
+# =============================================================================
 # Manual para (No) Asaltar Fortalezas
 # =============================================================================
 
@@ -11,6 +11,7 @@ define contratista = Character("Contratista")
 define tabernero   = Character("Tabernero")
 define guardia1    = Character("Guardia 1")
 define guardia2    = Character("Guardia 2")
+define mercader    = Character("Mercader")
 
 # --------------- Imágenes ---------------
 
@@ -116,6 +117,14 @@ image flynn_golpeado:
 image grupo_planeando:
     "images/bg/grupo planeando.png"
     xsize 1920 ysize 1080 fit "cover"
+
+image oliver_posando:
+    "images/bg/oliver pose.png"
+    xsize 1920 ysize 1080 fit "cover"
+
+image bg tienda_magica:
+    "images/bg/Tienda magica.png"
+    xsize 1920 ysize 1080 fit "cover"
 # --------------- Posiciones (espacio para 3 personajes) ---------------
 
 transform pos_izq:
@@ -170,13 +179,13 @@ image ork_happy:
     "images/assets/characters/Orkenhaimer/happy_orkenhaimer.png"
     zoom 0.38
 
-image monster_green:
-    "images/assets/characters/monsters/green_monster.png"
-    zoom 0.38
+image hombre_pez_1:
+    "images/assets/characters/monsters/Hombre pez 1.png"
+    zoom 0.45
 
-image monster_blue:
-    "images/assets/characters/monsters/blue_monster.png"
-    zoom 0.38
+image hombre_pez_2:
+    "images/assets/characters/monsters/hombre pez 2.png"
+    zoom 0.45
 
 image wanda_normal:
     "images/assets/characters/Wanda/serious_wanda_upperhalf.png"
@@ -185,6 +194,14 @@ image wanda_normal:
 image wanda_shy:
     "images/assets/characters/Wanda/shy_wanda_upper half.png"
     zoom 0.48
+
+image mercader:
+    "images/assets/characters/mercader/mercader.png"
+    zoom 0.68
+
+image mercader_artefacto:
+    "images/assets/characters/mercader/Mercader con el artefacto.png"
+    zoom 0.74
 
 # Personajes pendientes (descomentá cuando tengas el archivo)
 # image flynn_normal      = "images/assets/characters/Flynn/flynn_normal.png"
@@ -722,20 +739,73 @@ label asalto_orkenhaimer:
 
 label rama_maritima:
 
-    # E28-1
-    scene bg mar with fade
-    show wanda_normal at pos_izq with dissolve
-    show flynn at pos_centro with dissolve
-    show oliver_normal at pos_der with dissolve
+    # E28-0 — Tienda de artículos mágicos
+    scene bg tienda_magica with fade
+    show wanda_normal zorder 1 at pos_izq, callado with dissolve
+    show flynn zorder 1 at pos_centro, callado with dissolve
+    show mercader zorder 1 at pos_der, callado with dissolve
 
-    narrador "Después de deliberar han decidido ir en búsqueda del artefacto marino. Para esto tuvieron que conseguir (y por conseguir digo robar) equipos de buceo que les permitan adentrarse al fondo del océano."
+    narrador "Antes de embarcarse hacia las costas prohibidas, el grupo Rei hace una parada obligatoria en una estrecha tienda de artículos mágicos repleta de frascos y reliquias polvorientas."
+
+    show flynn zorder 2 at pos_centro, habla
+    flynn "Buenas, buen señor. Necesitamos tres dispositivos para respirar bajo el agua. Que sean buenos, resistentes y, sobre todo, baratísimos."
+
+    show flynn zorder 1 at pos_centro, callado
+    hide mercader
+    show mercader_artefacto zorder 2 at pos_der, habla with dissolve
+    mercader "Tengo justo lo que buscan: boquillas arcanas. Se colocan en la boca y convierten el agua directamente en aire respirable. Tres piezas de oro cada una, sin fiado."
+
+    show mercader_artefacto zorder 1 at pos_der, callado
+    show wanda_normal zorder 2 at pos_izq, habla
+    wanda "Aquí tiene nuestras últimas monedas… por favor diga que no fallan en plena inmersión."
+
+    show wanda_normal zorder 1 at pos_izq, callado
+    hide mercader_artefacto
+    show mercader zorder 2 at pos_der, habla with dissolve
+    mercader "Garantía de por vida… o hasta que se les trabe la boquilla. ¡Buena suerte!"
+
+    # E28-1 — En el mar y la decisión del ancla
+    scene bg mar with fade
+    show wanda_normal zorder 1 at pos_izq, callado with dissolve
+    show flynn zorder 2 at pos_centro, habla with dissolve
+    show oliver_normal zorder 1 at pos_der, callado with dissolve
+
+    narrador "Con los respiradores bucales listos y un bote «tomado prestado» del puerto, llegan finalmente sobre la ubicación de la ciudad sumergida."
+
+    flynn "Muy bien, equipo, llegamos. Hay que echar el ancla antes de sumergirnos… eh, ¿alguien vio el ancla de este bote?"
+
+    show flynn zorder 1 at pos_centro, callado
+    show wanda_normal zorder 2 at pos_izq, habla
+    wanda "No hay ancla, Flynn. Robaste un bote de pesca roto. Si saltamos todos, la corriente se lo va a llevar."
+
+    show wanda_normal zorder 1 at pos_izq, callado
+    show flynn zorder 2 at pos_centro, habla
+    flynn "Un momento… necesitamos algo de ciento cincuenta kilos, completamente inmóvil, que no se mueva ni un milímetro sin importar la corriente…"
+
+    show flynn zorder 1 at pos_centro, callado
+    hide oliver_normal
+    show oliver_thinking zorder 2 at pos_der, habla with dissolve
+    oliver "¿Por qué me están mirando los dos así?"
+
+    show oliver_thinking zorder 1 at pos_der, callado
+    show wanda_normal zorder 2 at pos_izq, habla
+    wanda "Atamos la soga a tu cintura, activas tu pose absoluta, te lanzamos por la borda y quedas clavado en el fondo marino como ancla. ¡Luego bajamos por la cuerda!"
+
+    show wanda_normal zorder 1 at pos_izq, callado
+    show flynn zorder 2 at pos_centro, habla
+    flynn "¡Es brillante! Por fin tu parálisis sirve para algo práctico. Ponte el respirador en la boca y ve bajando."
+
+    show flynn zorder 1 at pos_centro, callado
+    hide oliver_thinking
+    show oliver_normal zorder 2 at pos_der, habla with dissolve
+    oliver "Que quede claro que esto también es parte de mi entrenamiento de resistencia."
 
     # E28-2
     scene bg ciudad_pez with fade
-    show monster_green at pos_izq with dissolve
-    show monster_blue at pos_der with dissolve
+    show hombre_pez_2 at pos_izq with dissolve
+    show hombre_pez_1 at pos_der with dissolve
 
-    narrador "Ya habiendo encontrado la ciudad perdida en el fondo del mar, se disponen a ir por el artefacto. Pero a lo lejos alcanzan a ver varios ejemplares de una especie de hombres pez que custodian la ciudad y cuidan con su vida el artefacto. Siendo este el caso, el grupo debería:"
+    narrador "Siguiendo la soga hasta el fondo del mar —donde Oliver aterrizó como un bloque de mármol anclando el bote—, encuentran la ciudad perdida. Pero a lo lejos alcanzan a ver varios hombres pez que custodian el lugar y cuidan con su vida el artefacto. Siendo este el caso, el grupo debería:"
 
     # E28-3 / D03_B
     menu:
@@ -756,9 +826,13 @@ label mar_oliver:
     # E28-4 — Bucle cómico
     show oliver_pose at center with dissolve
 
-    narrador "Decidido, Oliver se ofrece a encargarse de los guardianes y activa su pose legendaria. Pero no pasa absolutamente nada. ¿Qué pensaste que iba a hacer Oliver? Te recuerdo que no se puede mover cuando está en su pose."
-
+    narrador "Decidido, Oliver se ofrece a encargarse de los guardianes y activa su pose legendaria." 
     hide oliver_pose with dissolve
+    
+    scene oliver_posando with fade
+    narrador "Pero no pasa absolutamente nada. ¿Qué pensaste que iba a hacer Oliver? Te recuerdo que no se puede mover cuando está en su pose."
+
+    
     jump rama_maritima_decision
 
 
@@ -779,8 +853,8 @@ label mar_pelea:
     # E28-5 (pelea)
     scene bg ciudad_pez with fade
     show oliver_normal at pos_izq with dissolve
-    show monster_green at pos_centro with dissolve
-    show monster_blue at pos_der with dissolve
+    show hombre_pez_2 at pos_centro with dissolve
+    show hombre_pez_1 at pos_der with dissolve
 
     narrador "Flynn, Wanda y Oliver han decidido atacar de frente a los guardianes. Por suerte para ellos, son peces de la cintura para arriba, por lo que se limitan a darles aletazos tan fuertes que se sienten como pequeñas caricias."
 
@@ -792,13 +866,13 @@ label mar_pocion:
     # E28-5 (poción)
     scene bg ciudad_pez with fade
     show wanda_shy at pos_izq with dissolve
-    show monster_green at pos_centro with dissolve
-    show monster_blue at pos_der with dissolve
+    show hombre_pez_2 at pos_centro with dissolve
+    show hombre_pez_1 at pos_der with dissolve
 
     narrador "Por alguna razón han decidido confiar en las pociones de Wanda. Después de arrojarle el frasco a los guardianes se han dado cuenta de que es una poción de respiración, solo que es para respirar en tierra. Por lo que los guardianes han adquirido pulmones y murieron ahogados, dejando vía libre para que recuperen el artefacto."
 
-    hide monster_green with dissolve
-    hide monster_blue with dissolve
+    hide hombre_pez_1 with dissolve
+    hide hombre_pez_2 with dissolve
 
     jump mar_recuperar_artefacto
 
