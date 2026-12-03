@@ -65,8 +65,26 @@ image bg castillo_ext:
     "images/bg/bg castillo ext.jpg"
     xsize 1920 ysize 1080 fit "cover"
 
+image bg castillo_ext_oscuro:
+    "images/bg/bg castillo ext.jpg"
+    xsize 1920 ysize 1080 fit "cover"
+    matrixcolor BrightnessMatrix(-0.35)
+    blur 8
+
+image cg tirar_pocion:
+    "images/bg/tirar_pocion_scena.png"
+    xsize 1920 ysize 1080 fit "contain"
+
 image bg taller_orco:
     "images/bg/bg taller orco.jpg"
+    xsize 1920 ysize 1080 fit "cover"
+
+image bg taller_orco_oscuro:
+    "images/bg/dark_orkenhaimer_home.jpg"
+    xsize 1920 ysize 1080 fit "cover"
+
+image bg cueva_orco:
+    "images/bg/outside_orkenhaimer_cave.jpg"
     xsize 1920 ysize 1080 fit "cover"
 
 image bg mar:
@@ -138,6 +156,10 @@ image flynn_mad:
     "images/assets/characters/Flynn/angry_flynn.png"
     zoom 0.48
 
+image flynn_blind:
+    "images/assets/characters/Flynn/blind_flynn.png"
+    zoom 0.39
+
 image oliver_normal:
     "images/assets/characters/Oliva/serious_oliva.png"
     zoom 0.38
@@ -150,12 +172,20 @@ image oliver_pose:
     "images/assets/characters/Oliva/golden_oliva.png"
     zoom 0.40
 
+image oliver_crying:
+    "images/assets/characters/Oliva/oliva_Crying.png"
+    zoom 0.38
+
 image ork_normal:
     "images/assets/characters/Orkenhaimer/Serious_orkenhaimer.png"
     zoom 0.38
 
 image ork_happy:
     "images/assets/characters/Orkenhaimer/happy_orkenhaimer.png"
+    zoom 0.38
+
+image ork_shadow:
+    "images/assets/characters/Orkenhaimer/shadow orkenhaimer.png"
     zoom 0.38
 
 image monster_green:
@@ -173,6 +203,10 @@ image wanda_normal:
 image wanda_shy:
     "images/assets/characters/Wanda/shy_wanda_upper half.png"
     zoom 0.48
+
+image wanda_blind:
+    "images/assets/characters/Wanda/blind_wanda.png"
+    zoom 0.40
 
 image tabernero_normal:
     "images/assets/characters/bartender/bartender.png"
@@ -527,13 +561,46 @@ label d01_ariete:
 
 label d01_pocion:
 
-    # E25
+    # E25-1 — Flynn pide algo para pasar desapercibidos
     scene bg castillo_ext with fade
-    show wanda_shy at pos_izq with dissolve
-    show flynn_mad at pos_centro with dissolve
-    # show flynn_golpeado at pos_centro
+    show wanda_normal at pos_izq with dissolve
+    show flynn_normal at pos_centro with dissolve
+    show oliver_thinking at pos_der with dissolve
 
-    narrador "Nuestro grupo ha decidido confiar en las habilidades alquímicas de Wanda. Lo que no esperaban era que dicha poción de invisibilidad los dejara ciegos de forma momentánea. Todo el mundo es invisible para una persona ciega…"
+    flynn "Olviden la fuerza bruta. Wanda, tú eres la alquimista aquí: ¿tienes algo que nos haga pasar desapercibidos frente a esos guardias?"
+    wanda "Mmm… déjame revisar mi bolso. ¡Oh! Tengo una vieja poción de invisibilidad que preparé hace meses. Aunque… no recuerdo haberla probado."
+    oliver "¿Invisibilidad? Si nadie puede verme, ¿qué sentido tuvo haber entrenado mis deltoides hoy? …Pero en fin, todo sea por el oro."
+    flynn "¡Perfecto! Úsala ya antes de que cambien de turno."
+
+    # E25-2 — Wanda vierte la poción
+    scene bg castillo_ext_oscuro with fade
+    show cg tirar_pocion at truecenter with dissolve
+
+    narrador "Con total seguridad, Wanda destapa el viejo frasco y vierte el líquido cristalino sobre el grupo."
+    wanda "Listo… en unos segundos nadie podrá vernos."
+
+    # E25-3 — Efecto secundario: ceguera momentánea
+    scene bg castillo_ext with fade
+    show wanda_blind at pos_izq with dissolve
+    show flynn_blind at pos_centro with dissolve
+    show oliver_thinking at pos_der with dissolve
+
+    flynn "Espera… me siento raro. ¿Por qué apagaron las antorchas? ¡Todo se puso completamente oscuro!"
+    flynn "¡Wanda, no veo absolutamente nada! ¡Estoy ciego!"
+    wanda "¡Tranquilos, no se asusten! Seguro es temporal… es solo que la conceptualización de las pociones puede ser un poco complicada."
+    wanda "Tal vez… ejem… confundí el concepto de «no ser visto» con el de «no ver». Pero mírenlo por el lado bueno: todo el mundo es invisible para una persona ciega, ¿no?"
+    flynn "¡Eso no nos sirve de nada, Wanda! ¡Los guardias sí pueden vernos!"
+
+    # E25-4 — Tragedia existencial de Oliver
+    hide oliver_thinking
+    show oliver_crying at pos_der with dissolve
+
+    oliver "¡No…! ¡No puede ser…!"
+    flynn "¿Qué pasa ahora, Oliver? ¿Vienen los guardias?"
+    oliver "¡Peor! ¡Acabo de darme cuenta de que ahora hay tres personas menos en este mundo que pueden contemplar mis músculos!"
+    oliver "¿De qué sirve esculpir la perfección si ni siquiera mis propios ojos pueden admirarla? El mundo es cruel… efímero… un abismo oscuro sin hipertrofia ni justicia."
+
+    narrador "Mientras Oliver llora desconsoladamente por su tragedia existencial y Flynn tropieza contra un barril, el trío termina huyendo a tientas de vuelta a la ciudad."
 
     jump plan_b
 
@@ -592,19 +659,75 @@ label plan_b:
 
 label rama_orkenhaimer:
 
-    # E27-1
+    # E27-1 — Llegada a la cueva de Orkenhaimer
+    scene bg cueva_orco with fade
+    show wanda_normal at pos_izq with dissolve
+    show flynn_normal at pos_centro with dissolve
+    show oliver_thinking at pos_der with dissolve
+
+    narrador "Tras seguir la cadena de rumores hasta las montañas, el grupo llega a una cueva oscura llena de chatarra, engranajes oxidados y un fuerte olor a pólvora."
+    flynn "Wanda… ¿estás segura de que esta es la cueva de Orkenhaimer? Parece más bien un basurero a punto de derrumbarse."
+    wanda "Segurísima. Mira esas marcas de quemaduras en la entrada y los restos de azufre en las rocas… solo alguien obsesionado con explosivos deja un rastro así."
+    oliver "Hmm… el aire denso y ese olor metálico son excelentes para templar los pulmones. Sin duda aquí habita un guerrero —o un demente— de gran calibre."
+
+    flynn "¿Y de verdad es tan peligroso como decía el tabernero?"
+
+    hide wanda_normal
+    show wanda_shy at pos_izq with dissolve
+
+    wanda "Más de lo que crees. Orkenhaimer era un inventor genial… hasta que uno de sus experimentos salió tan mal que borró del mapa casi toda su propia aldea."
+    wanda "Desde entonces lo persiguen en medio reino. Créeme, si a mí me echaron de un gremio por un par de accidentes… a él lo buscan diez veces más que a mí."
+
+    # Explosión desde el interior del taller
+    play sound "audio/explosion.wav"
+    with vpunch
+
+    hide flynn_normal
+    show flynn_mad at pos_centro with dissolve
+
+    narrador "¡BOOM! Un estruendo ensordecedor sacude la cueva desde detrás de la puerta blindada, haciendo caer polvo y piedras del techo."
+    flynn "¡Maldita sea! Bueno… al menos sabemos que está en casa."
+    oliver "Impresionante onda expansiva. Entremos antes de que vuele la montaña entera."
+
+    # E27-2 — Taller a oscuras y aparición de Orkenhaimer
+    scene bg taller_orco_oscuro with fade
+    show ork_shadow at pos_der with dissolve
+
+    narrador "Al empujar la pesada puerta metálica, el taller está sumido en penumbra y humo. Entre las sombras, una silueta enorme con gafas brillantes se gira hacia ellos."
+    ork "¿Quién demonios se atreve a entrar en mi taller sin tocar? ¡Largo de aquí antes de que los use de prueba para mi próximo mortero!"
+
+    show flynn_normal at pos_centro with dissolve
+
+    flynn "¡Espera, espera! Venimos en son de paz… solo queremos hablar de negocios."
+    ork "Tsk… «negocios», dice el mocoso. Si son cobradores o guardias disfrazados, se van a arrepentir. Esperen ahí, maldita sea, primero déjenme prender las luces para verles la cara de estúpidos."
+
+    # E27-3 — Se encienden las luces y negociación con Orkenhaimer
     scene bg taller_orco with fade
     show wanda_normal at pos_izq with dissolve
-    show oliver_normal at pos_centro with dissolve
+    show flynn_normal at pos_centro with dissolve
     show ork_normal at pos_der with dissolve
 
-    narrador "Después de seguir la cadena de rumores llegan hasta un orco llamado Orkenhaimer, el legendario orco genio pirómano con un arsenal infinito."
-    narrador "Ahora la tarea que tienen en sus manos es lograr convencerlo y reclutarlo."
+    narrador "Un chasquido enciende la fragua y las lámparas del taller, revelando estanterías repletas de bombas, planos y barriles de pólvora."
+    ork "¿Y bien? ¿Qué quieren un ladrón con cara de torpe, una bruja chamuscada y ese ropero con patas? Hablen rápido, que me interrumpieron una mezcla delicada."
+
+    hide wanda_normal with dissolve
+    show oliver_normal at pos_izq with dissolve
+
+    oliver "Respeto tu oficio, anciano, pero estos músculos no son un ropero; son una obra de arte."
+    ork "Me importa un carajo lo que sean. No trabajo con desconocidos y mucho menos con aficionados. Tienen diez segundos para darme una buena razón para no volarlos en pedazos."
+
+    hide oliver_normal
+    show oliver_thinking at pos_izq with dissolve
+
+label rama_orkenhaimer_decision:
+
+    scene bg taller_orco
+    show oliver_thinking at pos_izq
+    show flynn_normal at pos_centro
+    show ork_normal at pos_der
 
     # E27-2 / D03_A
-    hide oliver_normal
-    show oliver_thinking at pos_centro with dissolve
-    narrador "Antes de hablar con Orkenhaimer el grupo Rei tiene que definir cómo será su acercamiento para facilitar el poder reclutarlo."
+    narrador "Antes de responderle al malhumorado orco, el grupo Rei tiene que decidir cómo convencerlo:"
     narrador "Opción 1: Demostrar el poderío del grupo y amenazar al orco para que coopere sin exigir una recompensa más que su propia vida."
     narrador "Opción 2: Ofrecerle parte del botín para que financie su investigación sobre explosivos."
     narrador "Opción 3: Intentar convencerlo de que es la oportunidad perfecta de probar su arma y demostrar el poder de su obra maestra."
@@ -625,6 +748,7 @@ label rama_orkenhaimer:
 label ork_amenaza:
 
     # E27-3 — Game Over: Desintegrados
+    play sound "audio/explosion.wav"
     scene bg taller_orco with vpunch
     show ork_normal at center with dissolve
 
@@ -635,7 +759,7 @@ label ork_amenaza:
         titulo="Desintegrados por Orkenhaimer",
         subtitulo="Nunca amenaces a un orco maniático de los explosivos.",
         es_victoria=False,
-        reintentar_label="rama_orkenhaimer"
+        reintentar_label="rama_orkenhaimer_decision"
     )
 
 
