@@ -87,6 +87,10 @@ image bg cueva_orco:
     "images/bg/outside_orkenhaimer_cave.jpg"
     xsize 1920 ysize 1080 fit "cover"
 
+image bg pacto_orco_oliver:
+    "images/bg/Orkenhaimer_oliva_chakinghands.jpg"
+    xsize 1920 ysize 1080 fit "cover"
+
 image bg mar:
     "images/bg/bg mar.jpg"
     xsize 1920 ysize 1080 fit "cover"
@@ -186,6 +190,10 @@ image ork_happy:
 
 image ork_shadow:
     "images/assets/characters/Orkenhaimer/shadow orkenhaimer.png"
+    zoom 0.38
+
+image ork_angry:
+    "images/assets/characters/Orkenhaimer/angry_orkenhaimer.png"
     zoom 0.38
 
 image monster_green:
@@ -748,12 +756,27 @@ label rama_orkenhaimer_decision:
 label ork_amenaza:
 
     # E27-3 — Game Over: Desintegrados
+    scene bg taller_orco
+    show oliver_normal at pos_izq with dissolve
+    show flynn_mad at pos_centro with dissolve
+    show ork_normal at pos_der with dissolve
+
+    flynn "Escucha bien, anciano: somos tres contra uno y tenemos una montaña de músculos aquí al lado. Nos entregas tus mejores bombas por las buenas, o te sacamos de tu cueva a patadas."
+
+    hide ork_normal
+    show ork_angry at pos_der with dissolve
+
+    ork "¿Amenazarme en MI propio taller? ¡Qué par de imbéciles groseros!"
+    ork "¿Tienen idea de dónde están parados ahora mismo? Están dentro del rango de más de cincuenta trampas explosivas que instalé en este suelo."
+    ork "La mitad seguramente fallen… pero con la primera que se active es más que suficiente para erradicarlos por su grosería."
+    flynn "Espera… ¿qué fue ese clic debajo de mi bota?"
+
     play sound "audio/explosion.wav"
     scene bg taller_orco with vpunch
-    show ork_normal at center with dissolve
+    show ork_angry at pos_centro with dissolve
 
-    narrador "El grupo ha decidido mostrar su poderío y amenazar al orco, y por esto han terminado brutalmente derrotados por los explosivos de Orkenhaimer."
-    narrador "¿Por qué creíste que es una buena decisión amenazar a un orco maniático de las explosiones?"
+    narrador "Un estallido ensordecedor envuelve el taller y el grupo termina brutalmente desintegrado por las trampas de Orkenhaimer."
+    narrador "¿Por qué creíste que era una buena decisión amenazar a un orco maniático de las explosiones?"
 
     call screen pantalla_final(
         titulo="Desintegrados por Orkenhaimer",
@@ -765,24 +788,49 @@ label ork_amenaza:
 
 label ork_dinero:
 
-    # E27-4
+    # E27-4 — Convencen a Orkenhaimer con dinero
     scene bg taller_orco with fade
-    show flynn_normal at pos_izq with dissolve
+    show wanda_normal at pos_izq with dissolve
+    show flynn_normal at pos_centro with dissolve
+    show ork_normal at pos_der with dissolve
+
+    flynn "Tranquilo, viejo, hablemos en serio. Vamos a asaltar la bóveda del conde Marcus, la reserva de oro más grande del reino, y te daremos una buena tajada del botín si nos ayudas a volar la entrada."
+    ork "¿La bóveda del conde? Hmph… demasiado riesgo para trabajar con tres novatos."
+    wanda "Piénsalo bien, Orkenhaimer: con ese dinero podrías comprar pólvora de la mejor calidad, materiales raros y financiar todas tus investigaciones sin tener que esconderte entre chatarra."
+    wanda "Como alguien cuyos experimentos también suelen… ejem… salirse de presupuesto, sé cuánto facilitaría tu trabajo tener fondos casi ilimitados."
+
+    hide ork_normal
     show ork_happy at pos_der with dissolve
 
-    narrador "Después de una no muy larga deliberación, decidieron hablar con el orco en el idioma universal: el dinero. El orco consideró su oferta y decidió ayudarlos."
+    ork "Ja… la brujita sabe hablar en el idioma universal. Pólvora sin límite y un laboratorio digno de mi genio… ¡Trato hecho, mocosos! Prepárense, que vamos a hacer ruido."
+    narrador "Al final, incluso un orco maniático de los explosivos entiende el valor del dinero. Con Orkenhaimer a bordo, el grupo se dirige al castillo."
 
     jump asalto_orkenhaimer
 
 
 label ork_arma:
 
-    # E27-5
+    # E27-5 — Oliver apela al orgullo de Orkenhaimer
     scene bg taller_orco with fade
-    show flynn_normal at pos_izq with dissolve
+    show oliver_normal at pos_izq with dissolve
+    show flynn_normal at pos_centro with dissolve
+    show ork_normal at pos_der with dissolve
+
+    oliver "Olvida el oro por un segundo, maestro Orkenhaimer. He visto tus planos y tus cañones… y reconozco a alguien que ha dedicado su vida a alcanzar la cima de su arte."
+    ork "¿Y a ti qué te importa mi arte, ropero con músculos?"
+    oliver "Porque cuando llegas a la cúspide de tu disciplina, no quieres esconder tu obra en una cueva oscura: solo quieres mostrarle al mundo entero lo bella —y temible— que es."
+    oliver "Yo mismo vivo para que todos contemplen la perfección de mis músculos y mi pose absoluta. La bóveda del conde Marcus es supuestamente impenetrable… es la oportunidad perfecta para que tus creaciones queden en la historia e impongan tanto respeto como terror."
+
+    hide ork_normal
     show ork_happy at pos_der with dissolve
 
-    narrador "Tal parece que los orcos maniáticos de las explosiones tienen también su lado vanidoso. Tras convencerlo de demostrar el poder de su obra maestra, el orco está más que contento de ayudar."
+    ork "…¡Jajaja! ¡Al fin alguien que entiende el alma de un verdadero artista! ¡Verán temblar las murallas del conde cuando pruebe mi obra maestra!"
+
+    scene bg pacto_orco_oliver with fade
+
+    narrador "Dos colosos unidos por la vanidad absoluta sellan su alianza con un apretón de manos digno de leyenda."
+    oliver "Hagamos historia, maestro."
+    ork "¡Y hagámosla volar en mil pedazos!"
 
     jump asalto_orkenhaimer
 
