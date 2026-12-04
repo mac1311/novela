@@ -1,4 +1,4 @@
-# =============================================================================
+﻿# =============================================================================
 # Manual para (No) Asaltar Fortalezas
 # =============================================================================
 
@@ -124,6 +124,34 @@ image oliver_posando:
 
 image bg tienda_magica:
     "images/bg/Tienda magica.png"
+    xsize 1920 ysize 1080 fit "cover"
+
+image bg pelea_oceano:
+    "images/bg/pelea oceano.png"
+    xsize 1920 ysize 1080 fit "cover"
+
+image bg artefacto_oceanico:
+    "images/bg/artefacto oceanico.png"
+    xsize 1920 ysize 1080 fit "cover"
+
+image bg pocion_wanda:
+    "images/bg/pocion wanda.png"
+    xsize 1920 ysize 1080 fit "cover"
+
+image bg pulmones:
+    "images/bg/pulmones.png"
+    xsize 1920 ysize 1080 fit "cover"
+
+image bg entrada_artefacto:
+    "images/bg/entrada artefacto.png"
+    xsize 1920 ysize 1080 fit "cover"
+
+image bg boveda_artefacto:
+    "images/bg/boveda artefacto.png"
+    xsize 1920 ysize 1080 fit "cover"
+
+image bg boveda_abierta:
+    "images/bg/boveda abierta.png"
     xsize 1920 ysize 1080 fit "cover"
 # --------------- Posiciones (espacio para 3 personajes) ---------------
 
@@ -824,15 +852,15 @@ label rama_maritima:
 label mar_oliver:
 
     # E28-4 — Bucle cómico
-    show oliver_pose at center with dissolve
+    narrador "Flynn y Wanda miran hacia la soga esperando que Oliver haga algo heroico…"
 
-    narrador "Decidido, Oliver se ofrece a encargarse de los guardianes y activa su pose legendaria." 
-    hide oliver_pose with dissolve
-    
     scene oliver_posando with fade
-    narrador "Pero no pasa absolutamente nada. ¿Qué pensaste que iba a hacer Oliver? Te recuerdo que no se puede mover cuando está en su pose."
+    narrador "Pero no pasa absolutamente nada. ¿Qué pensaste que iba a hacer Oliver? Sigue atado haciendo de ancla y, para colmo, no se puede mover ni un milímetro cuando está en su pose."
 
-    
+    scene bg ciudad_pez with fade
+    show hombre_pez_2 at pos_izq with dissolve
+    show hombre_pez_1 at pos_der with dissolve
+
     jump rama_maritima_decision
 
 
@@ -851,12 +879,11 @@ label rama_maritima_decision:
 label mar_pelea:
 
     # E28-5 (pelea)
-    scene bg ciudad_pez with fade
-    show oliver_normal at pos_izq with dissolve
-    show hombre_pez_2 at pos_centro with dissolve
-    show hombre_pez_1 at pos_der with dissolve
+    scene bg pelea_oceano with fade
 
-    narrador "Flynn, Wanda y Oliver han decidido atacar de frente a los guardianes. Por suerte para ellos, son peces de la cintura para arriba, por lo que se limitan a darles aletazos tan fuertes que se sienten como pequeñas caricias."
+    narrador "Mientras Oliver sigue cumpliendo su deber como ancla del bote, Flynn y Wanda deciden atacar de frente a los guardianes."
+
+    narrador "Por suerte para ellos, son peces de la cintura para arriba, por lo que se limitan a darles aletazos tan fuertes que se sienten como pequeñas caricias."
 
     jump mar_recuperar_artefacto
 
@@ -864,15 +891,12 @@ label mar_pelea:
 label mar_pocion:
 
     # E28-5 (poción)
-    scene bg ciudad_pez with fade
-    show wanda_shy at pos_izq with dissolve
-    show hombre_pez_2 at pos_centro with dissolve
-    show hombre_pez_1 at pos_der with dissolve
+    scene bg pocion_wanda with fade
 
-    narrador "Por alguna razón han decidido confiar en las pociones de Wanda. Después de arrojarle el frasco a los guardianes se han dado cuenta de que es una poción de respiración, solo que es para respirar en tierra. Por lo que los guardianes han adquirido pulmones y murieron ahogados, dejando vía libre para que recuperen el artefacto."
+    narrador "Por alguna razón han decidido confiar en las pociones de Wanda. Después de arrojarle el frasco a los guardianes se han dado cuenta de que es una poción de respiración"
 
-    hide hombre_pez_1 with dissolve
-    hide hombre_pez_2 with dissolve
+    scene bg pulmones with fade
+    narrador "Solo que es para respirar en tierra, por lo que los guardianes han adquirido pulmones y murieron ahogados, dejando vía libre para que recuperen el artefacto."
 
     jump mar_recuperar_artefacto
 
@@ -880,22 +904,19 @@ label mar_pocion:
 label mar_recuperar_artefacto:
 
     # E28-6 — Consiguen el artefacto
-    scene bg ciudad_pez with fade
-    show wanda_normal at pos_izq with dissolve
-    show flynn at pos_centro with dissolve
-    show oliver_thinking at pos_der with dissolve
+    scene bg artefacto_oceanico with fade
 
     narrador "Después de lidiar con los sorprendentemente inútiles guardianes, el grupo Rei consigue el artefacto. Resultó ser un sable láser capaz de cortar todo de un tajo. Se disponen a entrar en el castillo."
 
     # E28-7 — Infiltración y final
-    scene bg castillo_int with fade
+    scene bg entrada_artefacto with fade
 
-    narrador "Habiendo cortado la puerta de entrada y varios guardias en el camino, nuestro grupo llega hasta la bóveda y corta la puerta, dándoles acceso al botín y consiguiendo su objetivo."
+    narrador "Habiendo cortado la puerta de entrada y varios guardias en el camino"
 
-    scene bg boveda_magica with fade
-    show wanda_normal at pos_izq with dissolve
-    show flynn at pos_centro with dissolve
-    show oliver_normal at pos_der with dissolve
+    scene bg boveda_artefacto
+    narrador "nuestro grupo llega hasta la bóveda y corta la puerta, dándoles acceso al botín y consiguiendo su objetivo."
+
+    scene bg boveda_abierta with fade
 
     call screen pantalla_final(
         titulo="Robo Silencioso con Artefacto",
