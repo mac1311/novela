@@ -92,6 +92,22 @@ image bg pacto_orco_oliver:
     "images/bg/Orkenhaimer_oliva_chakinghands.jpg"
     xsize 1920 ysize 1080 fit "cover"
 
+image cg explosive_oliva:
+    "images/bg/explosive oliva.png"
+    xsize 1920 ysize 1080 fit "contain"
+
+image bg orkenhaimer_frontal_assault:
+    "images/bg/orkenhaimer_frontal_assault.jpeg"
+    xsize 1920 ysize 1080 fit "cover"
+
+image bg orkenhaimer_vault_explosion:
+    "images/bg/orkenhaimer_vault_explosion.jpeg"
+    xsize 1920 ysize 1080 fit "cover"
+
+image bg last_explosion_oliva:
+    "images/assets/characters/Oliva/last_explosion_oliva.jpeg"
+    xsize 1920 ysize 1080 fit "cover"
+
 image bg mar:
     "images/bg/bg mar.jpg"
     xsize 1920 ysize 1080 fit "cover"
@@ -182,16 +198,16 @@ transform callado:
 
 # Personajes disponibles
 image flynn_normal:
-    "images/assets/characters/Flynn/serious_flynn.png"
-    zoom 0.48
+    "images/assets/characters/Flynn/flynn medio cuerpo.png"
+    zoom 0.58
 
 image flynn_mad:
-    "images/assets/characters/Flynn/angry_flynn.png"
-    zoom 0.48
+    "images/assets/characters/Flynn/angry flynn.png"
+    zoom 0.58
 
 image flynn_blind:
-    "images/assets/characters/Flynn/blind_flynn.png"
-    zoom 0.39
+    "images/assets/characters/Flynn/blind flynn.png"
+    zoom 0.58
 
 image oliver_normal:
     "images/assets/characters/Oliva/serious_oliva.png"
@@ -204,6 +220,10 @@ image oliver_thinking:
 image oliver_pose:
     "images/assets/characters/Oliva/golden_oliva.png"
     zoom 0.40
+
+image oliver_blind:
+    "images/assets/characters/Oliva/blinded_oliva.png"
+    zoom 0.54
 
 image oliver_crying:
     "images/assets/characters/Oliva/oliva_Crying.png"
@@ -242,8 +262,8 @@ image wanda_shy:
     zoom 0.48
 
 image wanda_blind:
-    "images/assets/characters/Wanda/blind_wanda.png"
-    zoom 0.40
+    "images/assets/characters/Wanda/Blinded_wanda.png"
+    zoom 0.56
 
 image tabernero_normal:
     "images/assets/characters/bartender/bartender.png"
@@ -689,7 +709,7 @@ label d01_pocion:
     scene bg castillo_ext with fade
     show wanda_blind zorder 1 at pos_izq, callado with dissolve
     show flynn_blind zorder 2 at pos_centro, habla with dissolve
-    show oliver_thinking zorder 1 at pos_der, callado with dissolve
+    show oliver_blind zorder 1 at pos_der, callado with dissolve
 
     flynn "Espera… me siento raro. ¿Por qué apagaron las antorchas? ¡Todo se puso completamente oscuro!"
     flynn "¡Wanda, no veo absolutamente nada! ¡Estoy ciego!"
@@ -705,7 +725,7 @@ label d01_pocion:
 
     # E25-4 — Tragedia existencial de Oliver
     show flynn_blind zorder 1 at pos_centro, callado
-    hide oliver_thinking
+    hide oliver_blind
     show oliver_crying zorder 2 at pos_der, habla with dissolve
 
     oliver "¡No…! ¡No puede ser…!"
@@ -994,25 +1014,113 @@ label ork_arma:
 
 label asalto_orkenhaimer:
 
-    # E27-6 — Asalto al castillo con Orkenhaimer
+    # E27-6 — Planeación del asalto frontal fuera del castillo
     scene bg castillo_ext with fade
-    show flynn_normal at pos_izq with dissolve
-    show ork_happy at pos_der with dissolve
+    show wanda_normal zorder 1 at pos_izq, callado with dissolve
+    show flynn_normal zorder 2 at pos_centro, habla with dissolve
+    show ork_happy zorder 1 at pos_der, callado with dissolve
 
-    narrador "Tras reclutar exitosamente al orco, nuestro grupo emprende su asalto frontal al castillo mandando a volar por los aires a todos los guardias con los explosivos de Orkenhaimer hasta llegar a la bóveda."
+    flynn "Muy bien, escuchen el plan: nada de sigilo esta vez. Si el conde presume de una fortaleza impenetrable, hoy le daremos una entrada que nunca olvidará."
 
-    # E27-7 — Apertura de la bóveda
+    show flynn_normal zorder 1 at pos_centro, callado
+    show ork_happy zorder 2 at pos_der, habla
+    ork "¡Jajaja! ¡Eso es música para mis oídos! Ya cargué una carreta entera con dinamita y pólvora de primera apuntando directo a esa torre."
+
+    show ork_happy zorder 1 at pos_der, callado
+    show wanda_normal zorder 2 at pos_izq, habla
+    wanda "Espera… ¿y cómo piensan abrir la primera brecha en el muro sin que nos acribillen los arqueros?"
+
+    hide wanda_normal with dissolve
+    show oliver_normal zorder 2 at pos_izq, habla with dissolve
+    oliver "Con mi cuerpo, naturalmente. Subiré a la carreta, activaré mi pose absoluta y seré el proyectil más glorioso que haya surcado este cielo nocturno."
+
+    show oliver_normal zorder 1 at pos_izq, callado
+    show flynn_normal zorder 2 at pos_centro, habla
+    flynn "En cuanto detone la carga, Oliver saldrá disparado contra la muralla como una bala de cañón dorada. Y en medio del caos, entramos todos de frente."
+
+    # E27-6b — Oliver sobre los explosivos
+    scene bg castillo_ext_oscuro with fade
+    show cg explosive_oliva at truecenter with dissolve
+
+    narrador "En lo alto de la carreta repleta de bombas y cartuchos chisporroteando, Oliver reluce bajo la luna con su sonrisa invulnerable."
+    ork "Como lo acordamos: cuando el ropero parezca un cohete, atacaremos todos al mismo tiempo."
+    oliver "¡Enciéndelo, maestro Orkenhaimer! ¡Que el cielo entero contemple mi esplendor!"
+
+    play sound "audio/explosion.wav"
+    with vpunch
+
+    # E27-6c — Asalto frontal al castillo
+    scene bg orkenhaimer_frontal_assault with vpunch
+
+    guardia1 "¡Cuidado, todo está explotando! ¡Nos atacan de frente!"
+    guardia2 "¡¿Qué demonios fue eso?! ¡¿Eso era una estatua dorada lo que impactó al muro?!"
+    ork "¡Jajaja! ¡Tomen pólvora de la buena, latas de sardina! ¡Nadie detiene mi artillería!"
+    flynn "¡Abran paso, que los Reivindicadores han llegado! ¡Cúbranme los flancos!"
+    wanda "¡Esta vez sí apunté bien! ¡Prueben un poco de magia arcana de verdad!"
+    guardia1 "¡Retirada! ¡Acaban de derribar la torre entera!"
+
+    narrador "Entre explosiones, dagas volando, rayos arcanos y un fisicoculturista dorado incrustado en la muralla, la guardia del conde colapsa en cuestión de minutos."
+
+    # E27-6d — Avance por el interior del castillo
+    scene bg castillo_int with fade
+    show wanda_normal zorder 1 at pos_izq, callado with dissolve
+    show flynn_normal zorder 2 at pos_centro, habla with dissolve
+    show ork_happy zorder 1 at pos_der, callado with dissolve
+
+    flynn "¡Estamos adentro! Y lo mejor es que ningún guardia se atrevió a seguirnos."
+
+    show flynn_normal zorder 1 at pos_centro, callado
+    show wanda_normal zorder 2 at pos_izq, habla
+    wanda "¿Y Oliver? ¿Salió bien del muro?"
+
+    hide wanda_normal with dissolve
+    show oliver_normal zorder 2 at pos_izq, habla with dissolve
+    oliver "Intacto. Aunque atravesar tres metros de piedra medieval dejó algo de polvo sobre mis trapecios."
+
+    show oliver_normal zorder 1 at pos_izq, callado
+    show ork_happy zorder 2 at pos_der, habla
+    ork "¡Menos charla y más fuego! La bóveda está justo al final de este pasillo."
+
+    # E27-7 — Frente a la bóveda y la bomba final
     scene bg boveda_magica with fade
-    show oliver_pose at pos_centro with dissolve
+    show oliver_normal zorder 1 at pos_izq, callado with dissolve
+    show flynn_normal zorder 1 at pos_centro, callado with dissolve
+    show ork_happy zorder 2 at pos_der, habla with dissolve
 
-    narrador "Ya habiendo llegado hasta la bóveda, usaron a Oliver como escudo con su pose legendaria para resguardarse de la explosión y abrir la bóveda."
+    narrador "Al fondo del castillo se alza la legendaria bóveda del conde Marcus, protegida por acero reforzado y sellos rúnicos que jamás habían sido quebrantados."
+    ork "Mmm… runas de contención y acero puro. Perfecto. Para esto reservé mi bomba final: una creación capaz de destruir lo que nunca antes había sido destruido."
 
-    hide oliver_pose with dissolve
-    show wanda_normal at pos_izq with dissolve
-    show oliver_normal at pos_centro with dissolve
-    show ork_happy at pos_der with dissolve
+    show ork_happy zorder 1 at pos_der, callado
+    show flynn_normal zorder 2 at pos_centro, habla
+    flynn "Espera, viejo… estamos en un pasillo cerrado. Si esa cosa es tan bestial como dices, ¡nos va a volar en pedazos junto con la puerta!"
 
-    narrador "El grupo huyó con el botín, consiguiendo su objetivo y finalizando esta historia."
+    show flynn_normal zorder 1 at pos_centro, callado
+    show ork_happy zorder 2 at pos_der, habla
+    ork "¡Ese es el precio del arte, mocoso! ¡A menos que tengan un escudo indestructible a mano!"
+
+    show ork_happy zorder 1 at pos_der, callado
+    hide oliver_normal
+    show oliver_pose zorder 2 at pos_izq, habla with dissolve
+    oliver "Colóquense todos detrás de mí. Esta obra maestra merece un escudo a su altura."
+    oliver "¡Detónala, maestro Orkenhaimer!"
+
+    show oliver_pose zorder 1 at pos_izq, callado
+    show ork_happy zorder 2 at pos_der, habla
+    ork "¡Allá va! ¡Que tiemble el reino entero!"
+
+    # E27-7b — Explosión final y monólogo de Oliver
+    play sound "audio/explosion.wav"
+    scene bg orkenhaimer_vault_explosion with vpunch
+
+    narrador "Un estallido descomunal desgarra las runas mágicas y pulveriza la puerta impenetrable, mientras Oliver se mantiene inamovible como una muralla de oro protegiendo a todo su equipo."
+    oliver "Gracias, maestro Orkenhaimer… tu creación brilla espléndidamente."
+    oliver "Una luz tan feroz, tan pura… capaz de arrasar aquello que el mundo creía eterno."
+
+    scene bg last_explosion_oliva with fade
+
+    oliver "Y yo… me aprovecharé de ese brillo magnífico… para brillar aún más."
+
+    narrador "Cuando el humo se disipa, la bóveda yace abierta de par en par. Entre risas y pólvora, el grupo Rei huye con el botín, consiguiendo su objetivo y cerrando el golpe más ruidoso de la historia."
 
     call screen pantalla_final(
         titulo="El Gran Golpe con Orkenhaimer",
